@@ -1276,9 +1276,9 @@
             <li>Envio imediato por e-mail em PDF pronto para A4</li>
           </ul>
 
-          <button type="button" class="btn btn-primary" id="ctaCheckoutBtn">
+          <a class="btn btn-primary" id="ctaCheckoutBtn" href="https://pay.kirvano.com/ed8acdf4-f8c2-404b-ad07-e82c69814b54">
             Quero o Kit por R$ 9,99
-          </button>
+          </a>
 
           <p class="guarantee-box">
             🛡️ Garantia incondicional de 7 dias • Arquivos digitais em PDF
@@ -1374,17 +1374,21 @@
       });
     });
 
-    // Checkout da Kirvano: mantém os parâmetros de rastreamento da página.
-    const ctaBtn = document.getElementById('ctaCheckoutBtn');
-
-    ctaBtn.addEventListener('click', () => {
-      const checkoutUrl = new URL('https://pay.kirvano.com/ed8acdf4-f8c2-404b-ad07-e82c69814b54');
-      new URLSearchParams(window.location.search).forEach((value, key) => {
-        checkoutUrl.searchParams.set(key, value);
-      });
-      window.location.href = checkoutUrl.toString();
-    });
-
+  </script>
+  <script>
+    window.onload = (event) => {
+        const links = document.querySelectorAll("a");
+        links.forEach(function (link) {
+            const href = link.href;
+            if (href !== null || href !== "") {
+                if (href.includes("kirvano")) {
+                    let search_params = document.location.search.replace("?", "");
+                    let urlFinal = href + (href.indexOf("?") > 0 ? "&" : "?") + search_params.toString();
+                    link.href = urlFinal;
+                }
+            }
+        });
+    };
   </script>
 </body>
 </html>
