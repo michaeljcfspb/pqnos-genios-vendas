@@ -532,6 +532,39 @@
       gap: 22px;
     }
 
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .preview-card {
+      overflow: hidden;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-solid);
+    }
+
+    .preview-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .preview-card figcaption {
+      padding: 14px 16px;
+      font-weight: 700;
+    }
+
+    .preview-note {
+      margin-top: 22px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
     .volume-card {
       background: var(--bg-card);
       border: 2px solid var(--border);
@@ -885,6 +918,7 @@
       .hero-grid,
       .fit-grid,
       .volumes-grid,
+      .preview-grid,
       .bonus-box,
       .steps-grid {
         grid-template-columns: 1fr;
@@ -1130,6 +1164,30 @@
     </section>
 
     <!-- Bônus -->
+    <section id="previas">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Veja por dentro do kit</span>
+          <h2>Veja por dentro do kit</h2>
+        </div>
+        <div class="preview-grid">
+          <figure class="preview-card">
+            <img src="previa-alfabetizacao.jpg" alt="Página de alfabetização com alfabeto tracejado" />
+            <figcaption>Alfabetização — Alfabeto Tracejado</figcaption>
+          </figure>
+          <figure class="preview-card">
+            <img src="previa-colorir-dinossauro.jpg" alt="Página para colorir com dinossauro" />
+            <figcaption>Colorir — Dinossauro</figcaption>
+          </figure>
+          <figure class="preview-card">
+            <img src="previa-colorir-pinguim.jpg" alt="Página para colorir com pinguim" />
+            <figcaption>Colorir — Pinguim</figcaption>
+          </figure>
+        </div>
+        <p class="preview-note">Amostra real das páginas do kit.</p>
+      </div>
+    </section>
+
     <section id="bonus">
       <div class="container">
         <div class="bonus-box">
@@ -1139,15 +1197,11 @@
             <p class="section-desc" style="margin-bottom: 20px;">
               Joguinho infantil interativo do alfabeto: modos <strong>Vogais</strong> e <strong>A–Z</strong>, colorir e escrever as letras, e <strong>"Monte uma palavra"</strong>. Cada letra vem com uma palavra-exemplo (como <em>A de Árvore</em>).
             </p>
-            <a href="https://letrinhas.oficial.pro/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Abrir Jardim das Letras ↗
-            </a>
           </div>
 
           <div class="bonus-demo-card">
             <div class="alpha-letter">A</div>
             <div style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;">A de Árvore 🌳</div>
-            <p style="font-size: 0.88rem; color: var(--ink-muted); margin-top: 4px;">Acesso online direto em letrinhas.oficial.pro</p>
             <div class="bonus-modes">
               <span>Vogais</span>
               <span>A–Z</span>
@@ -1203,7 +1257,7 @@
           <ul class="offer-summary">
             <li>Alfabetização Vol. 1, 2 e 3 (75 páginas no total)</li>
             <li>Colorir Vol. 1, 2 e 3 (45 desenhos no total)</li>
-            <li>Bônus online: Jardim das Letras (letrinhas.oficial.pro)</li>
+            <li>Bônus: Jardim das Letras</li>
             <li>Envio imediato por e-mail em PDF pronto para A4</li>
           </ul>
 
@@ -1287,22 +1341,6 @@
     </div>
   </footer>
 
-  <!-- Modal para checkout pendente no rascunho -->
-  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <h3 id="modalTitle">Checkout da Kirvano pendente</h3>
-      <p>
-        Esta é a prévia da página de vendas do <strong>Kit Pequenos Gênios (R$ 9,99 — pagamento único)</strong>.
-      </p>
-      <div class="modal-alert">
-        <strong>Pendência do rascunho:</strong> inserir aqui o link do checkout da Kirvano conferido em <strong>R$ 9,99</strong> (não usar o link antigo de R$ 4,99).
-      </div>
-      <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeModal()">
-        Entendi, voltar à página
-      </button>
-    </div>
-  </div>
-
   <script>
     // Filtro dos 6 volumes
     const tabButtons = document.querySelectorAll('.tab-btn');
@@ -1321,25 +1359,12 @@
       });
     });
 
-    // Modal do botão principal (enquanto link da Kirvano está pendente no rascunho)
-    const modal = document.getElementById('checkoutModal');
-    const ctaBtn = document.getElementById('ctaCheckoutBtn');
+    // Checkout da Kirvano`r`n    const ctaBtn = document.getElementById('ctaCheckoutBtn');
 
     ctaBtn.addEventListener('click', () => {
-      modal.classList.add('open');
+      window.location.href = 'https://pay.kirvano.com/ed8acdf4-f8c2-404b-ad07-e82c69814b54';
     });
 
-    function closeModal() {
-      modal.classList.remove('open');
-    }
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
   </script>
 </body>
 </html>
